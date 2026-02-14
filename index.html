@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Per il mio cevapcicio!!</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+    * { margin:0; padding:0; box-sizing:border-box; }
+
+    :root {
+      --bg:           #f2e8e2;
+      --pink-light:   #eecfc5;
+      --pink-mid:     #cc8070;
+      --pink-dark:    #b86050;
+      --pink-border:  #c07060;
+      --titlebar:     #cc8070;
+      --header-bg:    #e0b8ae;
+      --checker-a:    #e8c4b8;
+      --checker-b:    #deb4a8;
+      --text:         #2a1810;
+      --font:         'Press Start 2P', monospace;
+    }
+
+    html, body {
+      width:100%; height:100%;
+      overflow:hidden;
+      background:#111;
+    }
+
+    #app {
+      width:100%; height:100%;
+      background: var(--bg);
+      position:relative;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    /* bg hearts for screens 2 & 3 */
+    #heartsBg {
+      position:absolute;
+      inset:0;
+      pointer-events:none;
+      overflow:hidden;
+    }
+
+    /* screens */
+    .screen { display:none; width:100%; height:100%; align-items:center; justify-content:center; }
+    .screen.active { display:flex; }
+
+    /* card wrapper (screens 2 & 3) */
+    .card {
+      width:780px; height:520px;
+      background: transparent;
+      border: none;
+      display:flex; align-items:center; justify-content:center;
+      position:relative;
+      z-index:1;
+    }
+
+    /* ── SCREEN 1 ── */
+    #s-letter { background: var(--bg); }
+    .env-wrap {
+      display:flex; flex-direction:column; align-items:center; gap:18px;
+      cursor:pointer;
+      transition: transform .12s;
+      position:relative; z-index:1;
+    }
+    .env-wrap:hover { transform:scale(1.06); }
+    .letter-label {
+      font-family:var(--font);
+      font-size:12px;
+      color:var(--text);
+      letter-spacing:1px;
+    }
+
+    /* ── retro window ── */
+    .win {
+      width:380px;
+      border:4px solid var(--pink-border);
+      background:var(--pink-light);
+    }
+
+    .titlebar {
+      background:var(--titlebar);
+      padding:7px 10px;
+      display:flex; align-items:center; justify-content:space-between;
+      border-bottom:4px solid var(--pink-border);
+    }
+    .titlebar-title {
+      font-family:var(--font);
+      font-size:11px;
+      color:#f5ede8;
+      letter-spacing:2px;
+    }
+    .titlebar-btns { display:flex; gap:5px; align-items:center; }
+    .tb-btn {
+      font-family:var(--font);
+      font-size:9px;
+      color:#f5ede8;
+      border:2px solid #f5ede8;
+      padding:2px 4px;
+      cursor:default;
+      line-height:1;
+    }
+
+    /* pixel hearts header */
+    .win-header {
+      background:var(--header-bg);
+      padding:10px 14px;
+      display:flex; align-items:center; justify-content:center;
+      gap:16px;
+      border-bottom:4px solid var(--pink-border);
+    }
+    .dot-sep {
+      font-family:var(--font);
+      font-size:12px;
+      color:var(--pink-border);
+    }
+    .px-heart {
+      display:inline-grid;
+      grid-template-columns: repeat(7, 5px);
+      grid-template-rows: repeat(6, 5px);
+      gap:0;
+    }
+    .px-heart span { display:block; width:5px; height:5px; }
+    .px-heart span.f { background:var(--pink-dark); }
+    .px-heart span.e { background:transparent; }
+
+    /* checker content */
+    .win-content {
+      background-image:
+        linear-gradient(45deg, var(--checker-b) 25%, transparent 25%),
+        linear-gradient(-45deg,var(--checker-b) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, var(--checker-b) 75%),
+        linear-gradient(-45deg,transparent 75%, var(--checker-b) 75%);
+      background-color: var(--checker-a);
+      background-size: 16px 16px;
+      background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+      padding:18px 22px 16px;
+      display:flex; flex-direction:column; align-items:center;
+      gap:12px; min-height:240px; position:relative;
+    }
+
+    .q-text {
+      font-family:var(--font);
+      font-size:9px;
+      color:var(--text);
+      text-align:center;
+      line-height:1.9;
+    }
+
+    /* central image area */
+    .center-img {
+      width:150px;
+      height:150px;
+      object-fit:contain; /* Cambiato in contain per rispettare le trasparenze PNG */
+      image-rendering:auto;
+      display:block;
+    }
+
+    .buttons {
+      display:flex; justify-content:center;
+      gap:24px; position:relative; width:100%;
+    }
+    .no-wrapper { position:relative; }
+
+    .btn {
+      font-family:var(--font);
+      font-size:8px;
+      color:var(--text);
+      border:3px solid var(--pink-border);
+      background:var(--header-bg);
+      padding:7px 16px;
+      cursor:pointer;
+      user-select:none;
+      letter-spacing:1px;
+      outline:none;
+      white-space:nowrap;
+    }
+    .btn:hover  { background:var(--pink-light); }
+    .btn:active { background:var(--pink-mid); color:#fff; }
+
+    /* YES screen */
+    #s-yes .yip { font-family:var(--font); font-size:10px; color:var(--text); }
+    #s-yes .small-hrt { font-size:14px; color:var(--pink-dark); }
+    #s-yes .yes-img {
+      width:150px;
+      height:150px;
+      object-fit:contain;
+      display:block;
+    }
+    #s-yes .date-bar {
+      font-family:var(--font);
+      font-size:6.5px;
+      color:var(--text);
+      text-align:center;
+      line-height:2.2;
+      border-top:3px solid var(--pink-border);
+      padding-top:10px;
+      margin-top:4px;
+      width:100%;
+    }
+    #s-yes .date-bar b { color:var(--pink-dark); }
+  </style>
+</head>
+<body>
+<div id="app">
+  <div id="heartsBg"></div>
+
+  <div class="screen active" id="s-letter">
+    <div id="heartsBg1" style="position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0;"></div>
+    <div class="env-wrap" id="envBtn">
+      <canvas id="envCanvas" style="image-rendering:pixelated;cursor:pointer;"></canvas>
+      <span class="letter-label" id="letterLabel">Per il mio cevapcicio!!</span>
+    </div>
+  </div>
+
+  <div class="screen" id="s-val">
+    <div id="heartsBg2" style="position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0;"></div>
+    <div class="card" id="valCard">
+      <div class="win" id="retroWin">
+
+        <div class="titlebar">
+          <span class="titlebar-title">LOVE</span>
+          <div class="titlebar-btns">
+            <span class="tb-btn">&#8212;</span>
+            <span class="tb-btn">&#9633;</span>
+            <span class="tb-btn">&#215;</span>
+          </div>
+        </div>
+
+        <div class="win-header">
+          <div class="px-heart"></div>
+          <span class="dot-sep">&middot;</span>
+          <div class="px-heart"></div>
+          <span class="dot-sep">&middot;</span>
+          <div class="px-heart"></div>
+        </div>
+
+        <div class="win-content">
+          <p class="q-text">Vuoi essere il mio fidanzato?</p>
+
+          <img id="centerImg" class="center-img" src="asya.png" alt=""/>
+
+          <div class="buttons" id="btnsArea">
+            <button class="btn" id="yesBtn">Sì!</button>
+            <div class="no-wrapper" id="noWrap">
+              <button class="btn" id="noBtn">NO</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="screen" id="s-yes">
+    <div id="heartsBg3" style="position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0;"></div>
+    <div class="card">
+      <div class="win">
+
+        <div class="titlebar">
+          <span class="titlebar-title">LOVE</span>
+          <div class="titlebar-btns">
+            <span class="tb-btn">&#8212;</span>
+            <span class="tb-btn">&#9633;</span>
+            <span class="tb-btn">&#215;</span>
+          </div>
+        </div>
+
+        <div class="win-header">
+          <div class="px-heart"></div>
+          <span class="dot-sep">&middot;</span>
+          <div class="px-heart"></div>
+          <span class="dot-sep">&middot;</span>
+          <div class="px-heart"></div>
+        </div>
+
+        <div class="win-content">
+          <p class="yip">ti amo!!!</p>
+          <span class="small-hrt">&#9829;</span>
+          <img src="stella.png" style="width:150px;height:150px;object-fit:contain;image-rendering:auto;" alt="stella"/>
+          <p class="date-bar"><b>regalino!!</b> amazooon: 782S--WAR--JTD--38B8</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+/* ═══════════════════════════════════════════════════
+   LAVORO SUI CUORI PIXEL E CANVAS (Invariato)
+═══════════════════════════════════════════════════ */
+const HEART_MAP = [
+  [0,1,1,0,1,1,0],
+  [1,1,1,1,1,1,1],
+  [1,1,1,1,1,1,1],
+  [0,1,1,1,1,1,0],
+  [0,0,1,1,1,0,0],
+  [0,0,0,1,0,0,0],
+];
+
+function buildHeart(el) {
+  el.innerHTML = '';
+  HEART_MAP.forEach(row => row.forEach(v => {
+    const s = document.createElement('span');
+    s.className = v ? 'f' : 'e';
+    el.appendChild(s);
+  }));
+}
+document.querySelectorAll('.px-heart').forEach(buildHeart);
+
+function makeHeartCanvas(scale, color) {
+  const c = document.createElement('canvas');
+  c.width  = 7 * scale;
+  c.height = 6 * scale;
+  c.style.width  = c.width  + 'px';
+  c.style.height = c.height + 'px';
+  c.style.imageRendering = 'pixelated';
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = color;
+  HEART_MAP.forEach((row, ry) => row.forEach((v, rx) => {
+    if (v) ctx.fillRect(rx * scale, ry * scale, scale, scale);
+  }));
+  return c;
+}
+
+const bgEl = document.getElementById('heartsBg');
+for (let i = 0; i < 90; i++) {
+  const wrap = document.createElement('span');
+  wrap.style.position = 'absolute';
+  wrap.style.left     = (Math.random() * 97) + '%';
+  wrap.style.top      = (Math.random() * 97) + '%';
+  wrap.style.opacity  = (0.28 + Math.random() * 0.38).toFixed(2);
+  wrap.style.pointerEvents = 'none';
+  wrap.appendChild(makeHeartCanvas(Math.random() > 0.5 ? 1 : 2, '#b86050'));
+  bgEl.appendChild(wrap);
+}
+
+function populateScreen1Hearts() {
+  const bg1 = document.getElementById('heartsBg1');
+  if (!bg1) return;
+  bg1.innerHTML = '';
+  const vw = window.innerWidth;
+  const vh = window.innerHeight;
+  const envRect = document.getElementById('envBtn').getBoundingClientRect();
+  const padX = 70, padY = 55;
+  const cols = 22, rows = 16;
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      const baseX = (c / cols) * vw;
+      const baseY = (r / rows) * vh;
+      const x = baseX + (Math.random() - 0.5) * (vw / cols) * 0.85;
+      const y = baseY + (Math.random() - 0.5) * (vh / rows) * 0.85;
+      if (
+        x > envRect.left - padX && x < envRect.right  + padX &&
+        y > envRect.top  - padY && y < envRect.bottom + padY
+      ) continue;
+      const wrap = document.createElement('span');
+      wrap.style.position = 'absolute';
+      wrap.style.left     = x + 'px';
+      wrap.style.top      = y + 'px';
+      wrap.style.opacity  = (0.28 + Math.random() * 0.40).toFixed(2);
+      wrap.style.pointerEvents = 'none';
+      wrap.appendChild(makeHeartCanvas(Math.random() > 0.5 ? 1 : 2, '#b86050'));
+      bg1.appendChild(wrap);
+    }
+  }
+}
+requestAnimationFrame(() => requestAnimationFrame(populateScreen1Hearts));
+
+// Funzione per popolare i cuori nella schermata 2
+function populateScreen2Hearts() {
+  const bg2 = document.getElementById('heartsBg2');
+  if (!bg2) return;
+  bg2.innerHTML = '';
+  const vw = window.innerWidth;
+  const vh = window.innerHeight;
+  const cols = 22, rows = 16;
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      const baseX = (c / cols) * vw;
+      const baseY = (r / rows) * vh;
+      const x = baseX + (Math.random() - 0.5) * (vw / cols) * 0.85;
+      const y = baseY + (Math.random() - 0.5) * (vh / rows) * 0.85;
+      
+      const wrap = document.createElement('span');
+      wrap.style.position = 'absolute';
+      wrap.style.left     = x + 'px';
+      wrap.style.top      = y + 'px';
+      wrap.style.opacity  = (0.28 + Math.random() * 0.40).toFixed(2);
+      wrap.style.pointerEvents = 'none';
+      wrap.appendChild(makeHeartCanvas(Math.random() > 0.5 ? 1 : 2, '#b86050'));
+      bg2.appendChild(wrap);
+    }
+  }
+}
+
+// Funzione per popolare i cuori nella schermata 3
+function populateScreen3Hearts() {
+  const bg3 = document.getElementById('heartsBg3');
+  if (!bg3) return;
+  bg3.innerHTML = '';
+  const vw = window.innerWidth;
+  const vh = window.innerHeight;
+  const cols = 22, rows = 16;
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      const baseX = (c / cols) * vw;
+      const baseY = (r / rows) * vh;
+      const x = baseX + (Math.random() - 0.5) * (vw / cols) * 0.85;
+      const y = baseY + (Math.random() - 0.5) * (vh / rows) * 0.85;
+      
+      const wrap = document.createElement('span');
+      wrap.style.position = 'absolute';
+      wrap.style.left     = x + 'px';
+      wrap.style.top      = y + 'px';
+      wrap.style.opacity  = (0.28 + Math.random() * 0.40).toFixed(2);
+      wrap.style.pointerEvents = 'none';
+      wrap.appendChild(makeHeartCanvas(Math.random() > 0.5 ? 1 : 2, '#b86050'));
+      bg3.appendChild(wrap);
+    }
+  }
+}
+
+/* ═══════════════════════════════════════════════════
+   DISEGNO GATTO E BUSTA (Invariato)
+═══════════════════════════════════════════════════ */
+const B = '#1a1010'; const P = '#c07070'; const W = '#f0ece8';
+const G = '#4a4040'; const R = '#c05040'; const _ = null;
+
+const CAT_YES = [
+  [_,_,_,_,_,_,_,_,_,R,_,R,_,_,_,_,_,_,_,_,_,_],
+  [_,_,_,_,_,_,_,_,R,R,R,R,R,_,_,_,_,_,_,_,_,_],
+  [_,_,_,_,_,_,_,_,_,R,R,R,_,_,_,_,_,_,_,_,_,_],
+  [_,_,_,_,_,_,_,_,_,_,R,_,_,_,_,_,_,_,_,_,_,_],
+  [_,_,_,B,_,_,_,_,_,_,_,_,_,_,_,_,_,B,_,_,_,_],
+  [_,_,B,B,B,_,_,_,_,_,_,_,_,_,_,_,B,B,B,_,_,_],
+  [_,_,B,P,B,B,_,_,_,_,_,_,_,_,_,B,B,P,B,_,_,_],
+  [_,B,B,P,B,B,B,B,B,B,B,B,B,B,B,B,B,P,B,B,B,_],
+  [_,B,B,B,W,W,W,W,W,W,W,W,W,W,W,W,W,B,B,B,_,_],
+  [_,B,W,G,G,G,G,G,G,G,G,G,G,G,G,G,G,G,W,B,_,_],
+  [_,B,W,G,W,W,W,W,G,_,G,W,W,W,W,G,_,G,W,B,_,_],
+  [_,B,W,G,W,B,B,W,G,_,G,W,B,B,W,G,_,G,W,B,_,_],
+  [_,B,W,G,W,W,W,W,G,_,G,W,W,W,W,G,_,G,W,B,_,_],
+  [_,B,W,G,G,G,G,G,G,G,G,G,G,G,G,G,G,G,W,B,_,_],
+  [_,B,B,B,W,W,W,W,B,_,B,W,W,W,W,B,B,B,B,B,_,_],
+  [_,_,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,_,_,_],
+  [_,_,B,B,B,P,P,B,B,B,B,B,P,P,B,B,B,B,_,_,_,_],
+  [_,_,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,_,_,_,_],
+  [_,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,_,_],
+  [B,B,B,B,W,W,B,W,B,B,B,B,B,B,B,B,B,B,B,B,B,_],
+  [_,B,B,B,W,W,W,W,W,B,B,B,B,B,B,B,B,B,B,B,_,_],
+  [_,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,_],
+  [_,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,_],
+  [_,_,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,_,_],
+  [_,_,_,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,B,_,_,_],
+];
+
+function drawPixelMap(canvas, map, scale) {
+  const rows = map.length, cols = map[0].length;
+  canvas.width  = cols * scale; canvas.height = rows * scale;
+  canvas.style.width  = canvas.width  + 'px'; canvas.style.height = canvas.height + 'px';
+  const ctx = canvas.getContext('2d');
+  map.forEach((row, ry) => row.forEach((color, rx) => {
+    if (color) { ctx.fillStyle = color; ctx.fillRect(rx*scale, ry*scale, scale, scale); }
+  }));
+}
+
+(function drawEnvelope() {
+  const canvas = document.getElementById('envCanvas');
+  const S = 4, EW = 28, EH = 20;
+  canvas.width = EW * S; canvas.height = EH * S;
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#e8d4b8'; ctx.fillRect(0, 0, EW*S, EH*S);
+  ctx.fillStyle = '#c8796e';
+  for (let x=0;x<EW;x++) { ctx.fillRect(x*S,0,S,S); ctx.fillRect(x*S,(EH-1)*S,S,S); }
+  for (let y=0;y<EH;y++) { ctx.fillRect(0,y*S,S,S); ctx.fillRect((EW-1)*S,y*S,S,S); }
+  ctx.fillStyle = '#d4857a';
+  for (let row=0;row<10;row++) { for (let x=row;x<EW-row;x++) ctx.fillRect(x*S,row*S,S,S); }
+  ctx.fillStyle = '#c8796e';
+  for (let i=0;i<9;i++) { ctx.fillRect(i*S,(EH-1-i)*S,S,S); ctx.fillRect((EW-1-i)*S,(EH-1-i)*S,S,S); }
+  const HRT=[[0,1,0,1,0],[1,1,1,1,1],[1,1,1,1,1],[0,1,1,1,0],[0,0,1,0,0]];
+  ctx.fillStyle='#a04030';
+  HRT.forEach((row,ry)=>row.forEach((v,rx)=>{ if(v) ctx.fillRect((12+rx)*S,(12+ry)*S,S,S); }));
+})();
+
+/* ═══════════════════════════════════════════════════
+   LOGICA IMMAGINI (PNG)
+═══════════════════════════════════════════════════ */
+const IMAGES = [
+  'asya.png',      // iniziale
+  'toy.png',       // click NO 1
+  'asya1.png',     // click NO 2
+  'asya2.png',     // click NO 3
+  'asya3.png',     // click NO 4 (era clash1)
+  'toy2.png',      // click NO 5 (era discord1)
+];
+
+let noCount = 0;
+const noBtn   = document.getElementById('noBtn');
+const noWrap  = document.getElementById('noWrap');
+const centerImg = document.getElementById('centerImg');
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  
+  // Popola i cuori quando si passa alla schermata 2 o 3
+  if (id === 's-val') {
+    requestAnimationFrame(() => requestAnimationFrame(populateScreen2Hearts));
+  } else if (id === 's-yes') {
+    requestAnimationFrame(() => requestAnimationFrame(populateScreen3Hearts));
+  }
+}
+
+function resetNo() {
+  noCount = 0;
+  noBtn.style.cssText = '';
+  noWrap.style.visibility = 'visible';
+  noWrap.style.display = '';
+  if (noBtn.parentElement !== noWrap) noWrap.appendChild(noBtn);
+  centerImg.src = IMAGES[0];
+}
+
+document.getElementById('envBtn').addEventListener('click', () => {
+  showScreen('s-val');
+  resetNo();
+});
+
+document.getElementById('yesBtn').addEventListener('click', () => showScreen('s-yes'));
+
+noBtn.addEventListener('click', () => {
+  noCount++;
+  if (noCount < IMAGES.length) {
+    centerImg.src = IMAGES[noCount];
+  }
+
+  if (noCount >= 5) {
+    noBtn.style.transition = 'opacity .4s ease, transform .4s ease';
+    noBtn.style.opacity = '0';
+    noBtn.style.transform = 'scale(0.2)';
+    setTimeout(() => {
+      noWrap.style.display = 'none';
+      noBtn.style.cssText = '';
+    }, 400);
+    return;
+  }
+  moveNo();
+});
+
+function moveNo() {
+  noBtn.style.position   = 'fixed';
+  noBtn.style.zIndex     = '9999';
+  noBtn.style.transition = 'top .2s ease, left .2s ease';
+  if (noBtn.parentElement !== document.body) document.body.appendChild(noBtn);
+  noWrap.style.visibility = 'hidden';
+
+  const win  = document.getElementById('retroWin').getBoundingClientRect();
+  const card = document.getElementById('valCard').getBoundingClientRect();
+  const bw   = noBtn.offsetWidth;
+  const bh   = noBtn.offsetHeight;
+
+  const positions = [
+    { top: win.bottom + 12,            left: card.right - bw - 26 },
+    { top: win.top + win.height * 0.50,  left: win.left + win.width * 0.52 },
+    { top: card.bottom - bh - 22,        left: card.left + card.width * 0.48 },
+    { top: card.bottom - bh - 20,        left: card.right - bw - 22 },
+    { top: card.bottom - bh - 28,        left: card.left + card.width * 0.36 },
+  ];
+
+  const p = positions[Math.min(noCount - 1, positions.length - 1)];
+  noBtn.style.top  = p.top  + 'px';
+  noBtn.style.left = p.left + 'px';
+}
+</script>
+</body>
+</html>

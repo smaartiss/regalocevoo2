@@ -1,0 +1,25 @@
+{
+  "name": "valentine-app",
+  "version": "1.0.0",
+  "description": "Will you be my Valentine? ♥",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win"
+  },
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "electron-builder": "^24.9.1"
+  },
+  "build": {
+    "appId": "com.valentine.app",
+    "productName": "Letter For You",
+    "win": {
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false
+    }
+  }
+}
